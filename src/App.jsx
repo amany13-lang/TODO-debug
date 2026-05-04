@@ -11,12 +11,17 @@ function App() {
       <main className="flex-grow-1 p-4 bg-light">
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/todos" element={TodoList}>
+          
+      {/* the error is here the difference between /todos and /todos/add */}
+          <Route path="/todos" element={<TodoList />}>
+            
             <Route path="add" element={<AddTodo />} />
           </Route>
+          
         </Routes>
       </main>
     </div>
   );
 }
+
 export default App;

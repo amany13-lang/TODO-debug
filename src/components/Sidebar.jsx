@@ -1,9 +1,10 @@
 import { NavLink } from "react-router-dom";
-import styles from "./Sidebar.module.css";
+import styles from "../components/Sidebar.module.css";
 
 const Sidebar = () => {
   return (
-    <aside className={styles.side - bar}>
+    // the error is here the difference between styles["side-bar"] and styles["sidebar"]
+    <aside className={styles["side-bar"]}>
       <div className="p-4 fw-bold text-white fs-4 border-bottom border-secondary mb-3">
         <i className="fa-solid fa-check-double me-2"></i>Todo Master
       </div>

@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import TodoItem from "../components/TodoItem";
+import { Link,Outlet } from "react-router-dom";
+import TodoItem from "../pages/TodoItem";
 
 const TodoList = () => {
   const myTasks = [
@@ -18,12 +18,15 @@ const TodoList = () => {
       <div className="row">
         <div className="col-md-7">
           <div className="list-group shadow-sm border-0">
-            {tasks.map((t) => (
-              <TodoItem task={t} />
-            ))}
-          </div>
+            {/* the error is here the difference between myTasks and tasks */}
+              {myTasks.map((t) => (
+              <TodoItem key={t.id} task={t} />
+                 ))}
+                                       </div>
         </div>
-        <div className="col-md-5"></div>
+        <div className="col-md-5">
+          <Outlet />
+        </div>
       </div>
     </div>
   );
